@@ -58,6 +58,10 @@
 
 ---
 
+## Донат
+
+https://yoomoney.ru/fundraise/1M3CM8D5KT5.261211
+
 # WallEngine — Live Wallpapers (Chrome MV3) v1.4.1 (EN)
 
 [Русский](#wallengine--live-wallpapers-chrome-mv3-v141) | **English**
@@ -101,6 +105,10 @@ Bring **Wallpaper Engine** style live wallpapers (`Web`, `Video`, basic `2D Scen
 - Bundled unmodified client-side libraries under `vendor/`:
   - **JSZip v3.10.1** (MIT / GPLv3) for `.zip` extraction.
   - **libarchive.js v2.0.2** (MIT / BSD libarchive WebAssembly) for `.rar`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz` extraction inside a local Web Worker.
+
+## Donate
+
+https://yoomoney.ru/fundraise/1M3CM8D5KT5.261211
 
 ## License
 
