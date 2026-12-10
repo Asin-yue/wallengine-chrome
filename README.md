@@ -6,6 +6,16 @@
 
 ---
 
+## Скриншоты / Screenshots
+
+![WallEngine New Tab](./screenshots/01-newtab-hero-en.png)
+![Aurora Colors & Mini-Player](./screenshots/02-aurora-colors-and-player-hover.png)
+![Menu Themes & Color Customizer](./screenshots/03-menu-themes-customizer-en.png)
+![Light Theme & Wallpaper Library](./screenshots/04-menu-light-library-en.png)
+![Russian UI & Frosted Glass Drawer](./screenshots/05-interface-ru-glass.png)
+
+---
+
 ## Возможности
 
 - **Web-обои (`HTML / CSS / JS / WebGL`):**
