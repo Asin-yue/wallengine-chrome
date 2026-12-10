@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "WallEngine — Live Wallpapers",
+    "description": "Название расширения."
+  },
+  "extDescription": {
+    "message": "Живые обои (Web, Video, 2D Scene) на новой вкладке Chrome и в поисковиках с поиском, закрепами без истории, мини-плеером и настройкой меню.",
+    "description": "Краткое описание расширения."
+  }
+}
