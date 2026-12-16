@@ -1,8 +1,8 @@
-# WallEngine — Live Wallpapers (Chrome MV3) v1.4.1
+# WallEngine — Live Wallpapers (Chrome MV3) v1.5.0
 
-**Русский** | [English](#wallengine--live-wallpapers-chrome-mv3-v141-en)
+**Русский** | [English](#wallengine--live-wallpapers-chrome-mv3-v150-en)
 
-Живые обои в стиле **Wallpaper Engine** (`Web`, `Video`, базовый `2D Scene`) на странице новой вкладки Google Chrome и в поисковиках — полностью офлайн, без сторонних программ и без доступа к истории браузера.
+Живые обои в стиле **Wallpaper Engine** (`Web`, `Video`, полноценный `WebGL2 Scene` через **WebWallGL**) на странице новой вкладки Google Chrome и в поисковиках — полностью офлайн, без сторонних программ и без доступа к истории браузера.
 
 ---
 
@@ -25,8 +25,12 @@
     - аудиовизуализатор `wallpaperRegisterAudioListener` на 128 полос (`Выкл` / `Тест-волна` / `Микрофон / Stereo Mix`).
 - **Video-обои (`.mp4`, `.webm`, `.mkv`, `.mov`, `.m4v`, `.ogv`):**
   - Масштабирование `cover` / `contain`, громкость, скорость и автопауза при скрытии вкладки.
-- **Базовый 2D `Scene` (`.pkg` / `.tex`):**
-  - Встроенный JS-распаковщик `.pkg` и декодер `.tex` для 2D-слоёв, параллакса и частиц (DirectX/HLSL-шейдеры и `SceneScript` в браузере не поддерживаются; такие обои отмечаются бейджем `SCENE ⚠`).
+- **Полноценный `Scene` (`.pkg` / `.tex`) на WebGL2 (`WebWallGL` + `SceneScript AST`):**
+  - Нативный браузерный рендер оригинальных **HLSL→GLSL** шейдеров, многопроходных FBO-эффектов, частиц, `.mdl`-скелетов, живых часов/дат (безопасный AST-интерпретатор без `eval`), 128-полосной аудио-реакции, звука сцены, `$mediaThumbnail` обложек треков и кэша текстур (`Bake`).
+  - Настройки качества в реальном времени: лимит FPS (`30 / 60 / 120`), кадрирование (`cover / contain / stretch`), частицы, постобработка/Bloom, сглаживание (`FXAA / MSAA 2x / 4x`) и масштаб рендера.
+- **Библиотека, автосмена и профиль:**
+  - Избранное `★`, фильтр `★`, сортировка (`избранные / новые / название / тип`), кликабельные теги, кнопка `🎲 Случайные` и автосмена обоев (`новая вкладка / 15 / 30 / 60 мин`).
+  - Экспорт и импорт всего профиля настроек, тем, закреплённых сайтов и избранного в один `.json`-файл.
 - **Импорт любых файлов и архивов:**
   - Drag & Drop или выбор файла/папки: `.zip`, `.rar`, `.7z`, `.tar`, `.tar.gz`/`.tgz`, `.bz2`, `.xz`, видеофайлы, `.pkg`, отдельные `.html` и папки (включая `...\steamapps\workshop\content\431960`). Всё хранится локально в `IndexedDB`.
 - **Виджеты на новой вкладке:**
@@ -42,7 +46,7 @@
 
 > В десктопном Google Chrome сторонние расширения ставятся через режим разработчика в виде распакованной папки:
 
-1. Скачайте готовый архив `wallengine-chrome-1.4.1.zip` со страницы [**Releases**](../../releases) (или скачайте репозиторий: `Code → Download ZIP`).
+1. Скачайте готовый архив `wallengine-chrome-1.5.0.zip` со страницы [**Releases**](../../releases) (или скачайте репозиторий: `Code → Download ZIP`).
 2. **Распакуйте** архив в постоянную папку на диске (например, `C:\Extensions\WallEngine-Chrome`) — **не удаляйте** эту папку после установки.
 3. Откройте в Chrome страницу `chrome://extensions/`.
 4. В правом верхнем углу включите **«Режим разработчика»** (`Developer mode`).
@@ -55,18 +59,15 @@
 - В `vendor/` используются неизменённые клиентские библиотеки:
   - **JSZip v3.10.1** (MIT / GPLv3) — быстрая распаковка `.zip`.
   - **libarchive.js v2.0.2** (MIT / BSD libarchive WebAssembly) — локальная распаковка `.rar`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz` внутри Web Worker.
+  - **WebWallGL Scene Renderer** (`vendor/webwallgl/webwallgl-scene.js`, MIT, + Acorn AST) — WebGL2-рендер Scene-обоев под MV3 CSP без `eval()`.
 
 ---
 
-## Донат
+# WallEngine — Live Wallpapers (Chrome MV3) v1.5.0 (EN)
 
-https://yoomoney.ru/fundraise/1M3CM8D5KT5.261211
+[Русский](#wallengine--live-wallpapers-chrome-mv3-v150) | **English**
 
-# WallEngine — Live Wallpapers (Chrome MV3) v1.4.1 (EN)
-
-[Русский](#wallengine--live-wallpapers-chrome-mv3-v141) | **English**
-
-Bring **Wallpaper Engine** style live wallpapers (`Web`, `Video`, basic `2D Scene`) to your Google Chrome New Tab page and search engines — 100% offline, with no external binaries and zero browsing history access.
+Bring **Wallpaper Engine** style live wallpapers (`Web`, `Video`, full `WebGL2 Scene` via **WebWallGL**) to your Google Chrome New Tab page and search engines — 100% offline, with no external binaries and zero browsing history access.
 
 ## Features
 
@@ -77,8 +78,11 @@ Bring **Wallpaper Engine** style live wallpapers (`Web`, `Video`, basic `2D Scen
     - 128-band `wallpaperRegisterAudioListener` visualizer (`Off` / `Synthetic Wave` / `Microphone / Stereo Mix`).
 - **Video Wallpapers (`.mp4`, `.webm`, `.mkv`, `.mov`, `.m4v`, `.ogv`):**
   - `cover` / `contain` scaling, volume, playback rate, and automatic pause on hidden tabs.
-- **Basic 2D `Scene` (`.pkg` / `.tex`):**
-  - Built-in JS `.pkg` unpacker and `.tex` decoder for 2D layers, parallax, and particles (proprietary DirectX/HLSL shaders and `SceneScript` are not emulated in browsers; marked with `SCENE ⚠`).
+- **Full WebGL2 `Scene` (`.pkg` / `.tex`) via `WebWallGL` + `SceneScript AST`:**
+  - Native WebGL2 rendering of original **HLSL→GLSL** shaders, multi-pass FBO effects, particles, `.mdl` skeletons, live clocks/dates (CSP-safe AST interpreter, zero `eval`), 128-band audio reactivity, embedded scene sound, `$mediaThumbnail` track art, and persistent texture bake cache.
+  - Live quality controls: FPS limit (`30 / 60 / 120`), fit (`cover / contain / stretch`), particles, post-processing/Bloom, anti-aliasing (`FXAA / MSAA 2x / 4x`), and render scale.
+- **Library Favorites, Playlist & Profile Backup:**
+  - `★` favorites & `★` filter tab, sorting (`favorites / newest / title / type`), clickable tag chips, `🎲 Random`, auto-rotation playlist (`new tab / 15 / 30 / 60 min`), and 1-click JSON export/import of all settings, themes, widgets, and pinned sites.
 - **All-Format File & Archive Import:**
   - Drag & drop or pick archives, files, or folders: `.zip`, `.rar`, `.7z`, `.tar`, `.tar.gz`/`.tgz`, `.bz2`, `.xz`, standalone videos, `.pkg`, `.html`, and Steam Workshop directories (`...\steamapps\workshop\content\431960`). All assets stay strictly local in `IndexedDB`.
 - **New Tab Widgets:**
@@ -92,7 +96,7 @@ Bring **Wallpaper Engine** style live wallpapers (`Web`, `Video`, basic `2D Scen
 
 ## Installation in Google Chrome (Developer Mode)
 
-1. Download **`wallengine-chrome-1.4.1.zip`** from [**Releases**](../../releases) (or use `Code → Download ZIP`).
+1. Download **`wallengine-chrome-1.5.0.zip`** from [**Releases**](../../releases) (or use `Code → Download ZIP`).
 2. **Extract** the archive to a permanent folder on your drive (for example, `C:\Extensions\WallEngine-Chrome`) — **do not delete** this folder afterwards.
 3. Open `chrome://extensions/` in Chrome.
 4. Enable **Developer mode** in the top-right corner.
@@ -105,10 +109,7 @@ Bring **Wallpaper Engine** style live wallpapers (`Web`, `Video`, basic `2D Scen
 - Bundled unmodified client-side libraries under `vendor/`:
   - **JSZip v3.10.1** (MIT / GPLv3) for `.zip` extraction.
   - **libarchive.js v2.0.2** (MIT / BSD libarchive WebAssembly) for `.rar`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz` extraction inside a local Web Worker.
-
-## Donate
-
-https://yoomoney.ru/fundraise/1M3CM8D5KT5.261211
+  - **WebWallGL Scene Renderer** (`vendor/webwallgl/webwallgl-scene.js`, MIT + Acorn AST) for MV3 CSP-safe WebGL2 Scene rendering.
 
 ## License
 
