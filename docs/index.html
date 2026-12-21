@@ -28,6 +28,7 @@
         <a href="#features" data-i18n="navFeatures">Возможности</a>
         <a href="#gallery" data-i18n="navGallery">Скриншоты</a>
         <a href="#install" data-i18n="navInstall">Установка</a>
+        <a href="#feedback" data-i18n="navFeedback">Баги и идеи</a>
       </nav>
       <div class="header-actions">
         <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
@@ -195,6 +196,37 @@
             Скачать для Chrome / Chromium (GitHub)
           </a>
         </div>
+      </div>
+    </section>
+
+    <section id="feedback" class="section container">
+      <div class="feedback-box glass-card">
+        <div class="section-head left">
+          <h2 data-i18n="fbTitle">Нашли баг или есть идея?</h2>
+          <p data-i18n="fbSub">Все обращения собираются на GitHub (можно писать на русском или на английском).</p>
+        </div>
+
+        <div class="cta-group">
+          <a id="gh-bug-link" class="btn btn-primary" href="https://github.com/Asin-yue/wallengine-chrome/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">🐞</span>
+            <span data-i18n="fbBugBtn">Сообщить о баге</span>
+          </a>
+          <a class="btn btn-glass" href="https://github.com/Asin-yue/wallengine-chrome/issues/new?template=feature_request.yml" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">💡</span>
+            <span data-i18n="fbIdeaBtn">Предложить идею</span>
+          </a>
+          <a class="btn btn-glass" href="https://github.com/Asin-yue/wallengine-chrome/discussions" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">💬</span>
+            <span data-i18n="fbDiscBtn">Обсуждения / Discussions</span>
+          </a>
+          <button id="copy-bug-template" class="btn btn-glass" type="button" data-i18n="fbCopyTpl">
+            📋 Скопировать шаблон
+          </button>
+        </div>
+
+        <p class="fb-note" data-i18n="fbNote">
+          Кнопка «Сообщить о баге» откроет готовую форму на GitHub и автоматически подставит ваш браузер. Скриншоты можно просто перетащить в поле описания.
+        </p>
       </div>
     </section>
   </main>

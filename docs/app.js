@@ -4,6 +4,7 @@
       navFeatures: 'Возможности',
       navGallery: 'Скриншоты',
       navInstall: 'Установка',
+      navFeedback: 'Баги и идеи',
       ctaFirefoxShort: 'Firefox Add-ons',
       heroBadge: 'Бесплатно · Open Source (MIT) · Офлайн',
       heroTitle: 'Живые обои в стиле Wallpaper Engine прямо в браузере',
@@ -42,12 +43,21 @@
       chStep1: 'Скачайте архив Chrome/Opera из Releases на GitHub и распакуйте в постоянную папку.',
       chStep2: 'Откройте chrome://extensions/ (или opera://extensions) и включите «Режим разработчика».',
       chStep3: 'Нажмите «Загрузить распакованное расширение» и укажите папку с manifest.json.',
-      openChromeGh: 'Скачать для Chrome / Chromium (GitHub)'
+      openChromeGh: 'Скачать для Chrome / Chromium (GitHub)',
+      fbTitle: 'Нашли баг или есть идея?',
+      fbSub: 'Все обращения собираются на GitHub — можно писать и на русском, и на английском.',
+      fbBugBtn: 'Сообщить о баге',
+      fbIdeaBtn: 'Предложить идею',
+      fbDiscBtn: 'Обсуждения / Discussions',
+      fbCopyTpl: '📋 Скопировать шаблон',
+      fbCopied: '✓ Шаблон скопирован',
+      fbNote: 'Кнопка «Сообщить о баге» откроет готовую форму на GitHub и сразу подставит ваш браузер. Скриншоты можно просто перетащить в текст.'
     },
     en: {
       navFeatures: 'Features',
       navGallery: 'Screenshots',
       navInstall: 'Install',
+      navFeedback: 'Feedback',
       ctaFirefoxShort: 'Firefox Add-ons',
       heroBadge: 'Free · Open Source (MIT) · Works Offline',
       heroTitle: 'Wallpaper Engine style live wallpapers inside your browser',
@@ -86,7 +96,15 @@
       chStep1: 'Download the Chrome/Opera ZIP from GitHub Releases and extract it into a permanent folder.',
       chStep2: 'Open chrome://extensions/ (or opera://extensions) and enable Developer mode.',
       chStep3: 'Click "Load unpacked" and select the folder containing manifest.json.',
-      openChromeGh: 'Download for Chrome / Chromium (GitHub)'
+      openChromeGh: 'Download for Chrome / Chromium (GitHub)',
+      fbTitle: 'Found a bug or have an idea?',
+      fbSub: 'All reports are collected on GitHub — feel free to write in English or Russian.',
+      fbBugBtn: 'Report a Bug',
+      fbIdeaBtn: 'Feature Request',
+      fbDiscBtn: 'GitHub Discussions',
+      fbCopyTpl: '📋 Copy Bug Template',
+      fbCopied: '✓ Template Copied',
+      fbNote: 'Clicking "Report a Bug" opens a pre-filled GitHub template with your browser details. Drag & drop screenshots directly into the form.'
     }
   };
 
@@ -141,5 +159,52 @@
     if (e.key === 'Escape') closeLightbox();
   });
 
+  function detectBrowserOption() {
+    const ua = navigator.userAgent || '';
+    if (/YaBrowser/i.test(ua)) return 'Yandex Browser (Яндекс Браузер)';
+    if (/OPR\//i.test(ua)) return 'Opera';
+    if (/Edg\//i.test(ua)) return 'Microsoft Edge';
+    if (/Firefox\//i.test(ua)) return 'Mozilla Firefox';
+    if (/Chrome\//i.test(ua)) return 'Google Chrome';
+    return 'Other / Другой';
+  }
+
+  function buildBugEnvironmentText() {
+    const browserLabel = detectBrowserOption();
+    const res = `${window.screen?.width || 0}x${window.screen?.height || 0}`;
+    return [
+      `Browser: ${browserLabel}`,
+      `Screen: ${res}`,
+      `UA: ${(navigator.userAgent || '').slice(0, 140)}`,
+      `Reported via: WallEngine Landing (${lang.toUpperCase()})`
+    ].join('\n');
+  }
+
+  function setupFeedbackActions() {
+    const bugLink = document.getElementById('gh-bug-link');
+    const copyBtn = document.getElementById('copy-bug-template');
+    if (bugLink) {
+      const params = new URLSearchParams({
+        template: 'bug_report.yml',
+        browser: detectBrowserOption(),
+        environment: buildBugEnvironmentText()
+      });
+      bugLink.href = `https://github.com/Asin-yue/wallengine-chrome/issues/new?${params.toString()}`;
+    }
+    copyBtn?.addEventListener('click', async () => {
+      const tpl = lang === 'ru'
+        ? `Браузер: ${detectBrowserOption()}\nВерсия WallEngine: \nДвижок обоев (Scene / Web / Video / Поиск): \nЧто пошло не так:\n`
+        : `Browser: ${detectBrowserOption()}\nWallEngine Version: \nWallpaper Type (Scene / Web / Video / Search): \nWhat happened:\n`;
+      try {
+        await navigator.clipboard.writeText(tpl);
+        copyBtn.textContent = I18N[lang].fbCopied;
+        setTimeout(() => {
+          copyBtn.textContent = I18N[lang].fbCopyTpl;
+        }, 2000);
+      } catch (_) {}
+    });
+  }
+
   applyLang();
+  setupFeedbackActions();
 })();
