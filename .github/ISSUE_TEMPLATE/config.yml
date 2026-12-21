@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "💬 Discussions (Вопросы, пресеты и обсуждения · RU/EN)"
+    url: https://github.com/Asin-yue/wallengine-chrome/discussions
+    about: "Задайте вопрос, поделитесь обоями или обсудите идеи (без создания баг-репорта)."
+  - name: "🦊 Yandex Browser Repo (Issues по анти-Промо и перехвату Яндекса)"
+    url: https://github.com/Asin-yue/wallengine-yandex/issues
+    about: "Если проблема касается только специфических функций сборки для Яндекс Браузера."
+  - name: "📢 Telegram-канал с обоями (@WallEngine_Live_Wallpapers)"
+    url: https://t.me/WallEngine_Live_Wallpapers
+    about: "Готовые обои, новости релизов и апдейты."

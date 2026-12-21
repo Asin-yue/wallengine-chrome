@@ -1,0 +1,49 @@
+name: "🐞 Bug Report / Сообщить о баге"
+description: "Report a bug, visual glitch, or crash (RU / EN) · Сообщить об ошибке, лаге или визуальном баге"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Привет! Можно писать **на русском** или **in English**. Прикрепите скриншот (просто перетащите картинку в окно ниже) — это ускорит исправление.
+  - type: dropdown
+    id: browser
+    attributes:
+      label: "Браузер / Browser"
+      options:
+        - Mozilla Firefox
+        - Yandex Browser (Яндекс Браузер)
+        - Google Chrome
+        - Opera
+        - Microsoft Edge
+        - Other / Другой
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: "Где возникла проблема? / Area"
+      options:
+        - Scene (WebGL2 / WebWallGL)
+        - Web (HTML / CSS / JS / WebGL)
+        - Video (.mp4 / .webm / .mkv / ...)
+        - Search Wallpaper Overlay / Обои в поисковиках
+        - Browser Startup / New Tab / Новая вкладка
+        - Widgets / UI / Import / Меню и импорт
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Что пошло не так? / What happened?"
+      description: "Опишите проблему в 2–3 предложениях и по возможности приложите скриншот или ссылку на проблемные обои."
+      placeholder: "Например: После запуска браузера обои не появились / на сайте X поехал текст..."
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Диагностика / Debug Info (необязательно / optional)"
+      description: "Заполняется автоматически при переходе из меню WallEngine или вставьте вручную (версия расширения, браузер, ошибки)."
+      placeholder: "WallEngine: 1.5.2 (Firefox) | Engine: scene | FPS: 60..."
